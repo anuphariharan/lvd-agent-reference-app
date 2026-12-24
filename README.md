@@ -94,7 +94,7 @@ Layer check failed: 1 violation(s).
 
 Undo it, then try `import { getFees } from "./get-fees";` in `src/l4-tools/renew-loan.ts` to see A5.
 
-The checker is [`scripts/check-layers.ts`](scripts/check-layers.ts), and its tests feed it one bad import or file for each rule. Besides the rules above it enforces four choices of this repo: vendor SDKs stay in L3, L1 imports no package but Zod, L2 imports no Node modules, and UI features do not import each other. It reads imports only, so it cannot tell whether a rule has been copied into the wrong layer. That still takes review.
+The checker is [`scripts/check-layers.ts`](scripts/check-layers.ts), and its tests feed it one bad import or file for each rule. Besides the rules above it enforces five choices of this repo: vendor SDKs stay in L3, L1 imports no package but Zod, L2 imports no Node modules, a `contract/` folder imports only L1, L2 and other contracts, and UI features do not import each other. It reads imports only, so it cannot tell whether a rule has been copied into the wrong layer. That still takes review.
 
 ## Change it
 
