@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "LVD Agent Reference App"
+abstract: "A runnable TypeScript AI agent reference app for Layered Volatility Decomposition (LVD), which sorts code into nine layers by how often it is expected to change. It includes MCP tools, skills, a React UI and a layer checker that enforces the architecture in CI."
+type: software
+authors:
+  - given-names: Anup
+    family-names: Hariharan Nair
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+repository-code: "https://github.com/anuphariharan/lvd-agent-reference-app"
+url: "https://neuralnair.com/lvd/"
+keywords:
+  - layered volatility decomposition
+  - software architecture
+  - AI agents
+  - MCP
