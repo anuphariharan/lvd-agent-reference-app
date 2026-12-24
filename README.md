@@ -1,8 +1,34 @@
-# LVD reference app: a library lending desk
+<p align="center">
+  <img src="docs/banner.svg" alt="Layered Volatility Decomposition: nine layers from Schema at the bottom to UI at the top" width="100%">
+</p>
+
+<h1 align="center">LVD reference app: an AI agent in nine enforced layers</h1>
+
+<p align="center">
+  <a href="https://github.com/anuphariharan/lvd-agent-reference-app/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/anuphariharan/lvd-agent-reference-app/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green">
+  <img alt="Node 26+" src="https://img.shields.io/badge/node-%3E%3D26-339933?logo=nodedotjs&logoColor=white">
+  <img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white">
+  <img alt="Model Context Protocol" src="https://img.shields.io/badge/MCP-official%20SDK-8A2BE2">
+  <img alt="No API key needed" src="https://img.shields.io/badge/API%20key-not%20needed-brightgreen">
+</p>
 
 Layered Volatility Decomposition (LVD) sorts code into nine layers by how often it is expected to change, with the slowest-changing at the bottom. A component may import from its own layer or below, never from above, and two further rules keep tools independent of each other (A5) and limit what the UI can reach (A6).
 
 This app is a small, runnable example: a member asks an agent about their library loans, and it answers by chaining tools. Books and members are made up.
+
+<p align="center">
+  <img src="docs/demo.gif" alt="The agent lists loans, checks fees, then tries to renew each loan; two renew and two are refused with a reason" width="90%">
+</p>
+
+## Why look at this
+
+- **A whole agent stack you can read in one sitting:** React UI, agent loop, skills, MCP server, REST API, tools and storage.
+- **The architecture is checked, not just drawn:** one command fails on an import that breaks a rule, and CI runs it.
+- **Business rules in one place:** the button and the agent call the same renewal function.
+- **Runs offline after install:** a scripted model stands in until you add a key.
+
+**Jump to:** [Quick start](#quick-start) · [The nine layers](#the-nine-layers) · [One request](#one-request-from-ui-to-schema) · [Try breaking it](#try-breaking-it) · [Change it](#change-it)
 
 ## Quick start
 
@@ -44,6 +70,12 @@ flowchart TD
   L3["L3 Resources: repository and LLM adapters"] --> L2
   L2["L2 Utils: fee and date functions"] --> L1
   L1["L1 Schema: types, validation, constants"]
+  classDef fast fill:#f5d0fe,stroke:#a21caf,color:#000
+  classDef middle fill:#bfdbfe,stroke:#1d4ed8,color:#000
+  classDef stable fill:#bbf7d0,stroke:#15803d,color:#000
+  class L9,L8,L7 fast
+  class L6,L5,L4 middle
+  class L3,L2,L1 stable
 ```
 
 | Rule | Meaning here |
@@ -102,15 +134,19 @@ Three changes, each made on a scratch branch, with type checks, tests and the la
 
 | Change | Files touched | Which | Branch |
 |---|---:|---|---|
-| New late-fee rate (25c to 40c a day) | **4**: 1 source, 3 tests | `l1-schema/constants.ts`; `tools`, `api` and end-to-end tests that state the old amounts | `scratch/late-fee-rate` |
-| Different LLM provider (Anthropic to OpenAI) | **7** | New `l3-resources/llm/openai-llm.ts`; `main.ts`, `check-layers.ts` (its vendor SDK list), `package.json`, `package-lock.json`, `.env.example`, this README | `scratch/llm-provider` |
-| Redesigned loans screen (list to cards) | **2** | `LoansList.tsx`, `styles.css` | `scratch/loans-redesign` |
+| New late-fee rate (25c to 40c a day) | **4**: 1 source, 3 tests | `l1-schema/constants.ts`; `tools`, `api` and end-to-end tests that state the old amounts | [`scratch/late-fee-rate`](https://github.com/anuphariharan/lvd-agent-reference-app/compare/main...scratch/late-fee-rate) |
+| Different LLM provider (Anthropic to OpenAI) | **7** | New `l3-resources/llm/openai-llm.ts`; `main.ts`, `check-layers.ts` (its vendor SDK list), `package.json`, `package-lock.json`, `.env.example`, this README | [`scratch/llm-provider`](https://github.com/anuphariharan/lvd-agent-reference-app/compare/main...scratch/llm-provider) |
+| Redesigned loans screen (list to cards) | **2** | `LoansList.tsx`, `styles.css` | [`scratch/loans-redesign`](https://github.com/anuphariharan/lvd-agent-reference-app/compare/main...scratch/loans-redesign) |
 
 What the counts show:
 
 - The rate is defined once, but four tests expect specific amounts and fail until they are updated.
 - The new provider is one new file in L3 and no change to the agent, tools or UI. The other six files are wiring, dependencies and documentation. The old Anthropic adapter and its test were left in place. The new adapter type-checks but has not been run against OpenAI.
 - The redesign stays entirely in L9.
+
+## Join in
+
+Questions about where a piece of code belongs make good [issues](https://github.com/anuphariharan/lvd-agent-reference-app/issues). If this helped you, a star helps other people find it.
 
 ## Learn more
 
