@@ -11,6 +11,7 @@ date-released: 2026-12-24
 license: MIT
 repository-code: "https://github.com/anuphariharan/lvd-agent-reference-app"
 url: "https://neuralnair.com/lvd/"
+doi: 10.5281/zenodo.25613850
 keywords:
   - layered volatility decomposition
   - software architecture
