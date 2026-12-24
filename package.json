@@ -27,5 +27,8 @@
     "typecheck": "tsc",
     "test": "tsx --test tests/*.test.ts",
     "check:layers": "tsx scripts/check-layers.ts"
+  },
+  "allowScripts": {
+    "esbuild": false
   }
 }

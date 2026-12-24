@@ -58,7 +58,7 @@ function nextStep(messages: LlmMessage[]): LlmReply {
 
   if (intent === "loans") {
     const lines = loans.loans.map((l) => `- ${l.title}, due ${formatDueDate(l.dueDate)}`);
-    return say(lines.length ? `You have ${lines.length} books out:\n${lines.join("\n")}` : "You have no books out.");
+    return say(lines.length ? `You have ${lines.length} ${lines.length === 1 ? "book" : "books"} out:\n${lines.join("\n")}` : "You have no books out.");
   }
 
   if (!fees) return calls(call("get_fees"));

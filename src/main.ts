@@ -22,7 +22,8 @@ server.on("request", async (req, res) => {
     if (!(await api(req, res))) vite.middlewares(req, res);
   } catch (error) {
     console.error(error);
-    res.writeHead(500).end();
+    if (!res.headersSent) res.writeHead(500);
+    res.end();
   }
 });
 server.listen(Number(PORT), "127.0.0.1", () =>
