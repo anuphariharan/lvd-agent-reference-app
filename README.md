@@ -21,7 +21,7 @@ Open http://localhost:3000 and try:
 
 No API key is needed: a scripted stand-in plays the model. The data lives in memory, so restarting resets it. Switch the signed-in member to Sam Okafor to see what happens when fees are owed.
 
-To use Claude instead, copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY`, and restart. This makes paid API calls. The default model, `claude-opus-5-6`, needs 30-day data retention on your account; set `ANTHROPIC_MODEL` to use another.
+To use an OpenAI model instead, copy `.env.example` to `.env`, set `OPENAI_API_KEY` and `OPENAI_MODEL`, and restart. This makes paid API calls.
 
 ```bash
 npm test               # unit tests and one end-to-end test

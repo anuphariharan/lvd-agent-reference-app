@@ -13,7 +13,7 @@ export interface Violation {
 
 const LAYERS = ["schema", "utils", "resources", "tools", "api", "mcp", "skills", "agents", "ui"];
 const ROOT_FILE = "main.ts"; // composition root: may import any layer, nothing imports it
-const SERVER_SDKS = ["@anthropic-ai/", "node:sqlite"];
+const SERVER_SDKS = ["@anthropic-ai/", "openai", "node:sqlite"];
 
 const label = (layer: number) => `L${layer} ${LAYERS[layer - 1]}`;
 const layerOf = (file: string) => Number(/^l([1-9])-/.exec(file)?.[1] ?? 0);
