@@ -98,9 +98,19 @@ The checker is [`scripts/check-layers.ts`](scripts/check-layers.ts), and its tes
 
 ## Change it
 
-Three changes, each made on a scratch branch. Counts are from `git diff --stat`.
+Three changes, each made on a scratch branch, with type checks, tests and the layer check passing afterwards. Counts are from `git diff --stat`.
 
-CHANGE_TABLE
+| Change | Files touched | Which | Branch |
+|---|---:|---|---|
+| New late-fee rate (25c to 40c a day) | **4**: 1 source, 3 tests | `l1-schema/constants.ts`; `tools`, `api` and end-to-end tests that state the old amounts | `scratch/late-fee-rate` |
+| Different LLM provider (Anthropic to OpenAI) | **7** | New `l3-resources/llm/openai-llm.ts`; `main.ts`, `check-layers.ts` (its vendor SDK list), `package.json`, `package-lock.json`, `.env.example`, this README | `scratch/llm-provider` |
+| Redesigned loans screen (list to cards) | **2** | `LoansList.tsx`, `styles.css` | `scratch/loans-redesign` |
+
+What the counts show:
+
+- The rate is defined once, but four tests expect specific amounts and fail until they are updated.
+- The new provider is one new file in L3 and no change to the agent, tools or UI. The other six files are wiring, dependencies and documentation. The old Anthropic adapter and its test were left in place. The new adapter type-checks but has not been run against OpenAI.
+- The redesign stays entirely in L9.
 
 ## Learn more
 
