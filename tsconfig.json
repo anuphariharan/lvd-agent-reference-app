@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024", "DOM", "DOM.AsyncIterable"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@schema/*": ["./src/l1-schema/*"],
+      "@utils/*": ["./src/l2-utils/*"],
+      "@resources/*": ["./src/l3-resources/*"],
+      "@tools/*": ["./src/l4-tools/*"],
+      "@api/*": ["./src/l5-api/*"],
+      "@mcp/*": ["./src/l6-mcp/*"],
+      "@skills/*": ["./src/l7-skills/*"],
+      "@agents/*": ["./src/l8-agents/*"],
+      "@ui/*": ["./src/l9-ui/*"]
+    }
+  },
+  "include": ["src", "scripts", "tests", "vite.config.ts"]
+}
