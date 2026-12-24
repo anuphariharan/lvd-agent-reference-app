@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/anuphariharan/lvd-agent-reference-app/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/anuphariharan/lvd-agent-reference-app/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://doi.org/10.5281/zenodo.25613850"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25613850.svg"></a>
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green">
   <img alt="Node 26+" src="https://img.shields.io/badge/node-%3E%3D26-339933?logo=nodedotjs&logoColor=white">
   <img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white">
