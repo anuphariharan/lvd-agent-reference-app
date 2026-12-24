@@ -36,18 +36,18 @@ export function LoansList({ token, changes }: { token: string; changes: number }
         <p>Loading…</p>
       ) : (
         <>
-          <ul className="loans">
+          <p className="owed">Fees owed: <b>{formatCents(data.fees.totalCents)}</b></p>
+          <div className="cards">
             {data.loans.map((loan) => (
-              <li key={loan.id}>
-                <div>
-                  <strong>{loan.title}</strong>
-                  <small>{loan.author} · due {formatDueDate(loan.dueDate)} · renewed {loan.renewalCount}×</small>
-                </div>
+              <article key={loan.id}>
+                <p className="due">Due {formatDueDate(loan.dueDate)}</p>
+                <h3>{loan.title}</h3>
+                <p>{loan.author}</p>
                 <button onClick={() => renew(loan)}>Renew</button>
-              </li>
+                <small>Renewed {loan.renewalCount}×</small>
+              </article>
             ))}
-          </ul>
-          <p>Fees owed: {formatCents(data.fees.totalCents)}</p>
+          </div>
         </>
       )}
       <p role="status">{notice}</p>
