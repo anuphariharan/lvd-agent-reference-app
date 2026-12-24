@@ -18,6 +18,19 @@ Layered Volatility Decomposition (LVD) sorts code into nine layers by how often 
 
 This app is a small, runnable example: a member asks an agent about their library loans, and it answers by chaining tools. Books and members are made up.
 
+<table>
+  <tr>
+    <td width="150">
+      <a href="https://neuralnair.com/lvd/book.html"><img src="https://neuralnair.com/assets/cover.jpg" width="130" alt="Cover of Layered Volatility Decomposition, 2nd Edition, by Anup Hariharan Nair"></a>
+    </td>
+    <td>
+      <strong>Based on the book</strong><br>
+      This project puts into code the nine-layer architecture from <a href="https://neuralnair.com/lvd/book.html"><em>Layered Volatility Decomposition</em>, 2nd Edition</a>, by Anup Hariharan Nair.<br><br>
+      <a href="https://neuralnair.com/lvd/book.html">About the book</a> · <a href="https://www.amazon.com/dp/B0HSNBHH5Y">Get it on Amazon</a>
+    </td>
+  </tr>
+</table>
+
 <p align="center">
   <img src="docs/demo.gif" alt="The agent lists loans, checks fees, then tries to renew each loan; two renew and two are refused with a reason" width="90%">
 </p>
