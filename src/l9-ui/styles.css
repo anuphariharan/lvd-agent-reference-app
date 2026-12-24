@@ -1,0 +1,14 @@
+:root { font: 16px/1.5 system-ui, sans-serif; color-scheme: light dark; }
+body { max-width: 62rem; margin: 0 auto; padding: 1rem; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+main { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+ul, ol { list-style: none; padding: 0; }
+button, input, select { font: inherit; padding: 0.3rem 0.7rem; }
+p button { margin: 0 0.4rem 0.4rem 0; }
+form { display: flex; gap: 0.5rem; }
+input { flex: 1; }
+.loans li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid #8884; }
+.loans small { display: block; opacity: 0.7; }
+.chat li { white-space: pre-line; margin: 0.4rem 0; }
+.chat .you { text-align: right; font-weight: 600; }
+.chat .step { opacity: 0.6; font-size: 0.85rem; }

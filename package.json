@@ -23,7 +23,7 @@
     "vite": "^8.4.6"
   },
   "scripts": {
-    "start": "tsx --env-file-if-exists=.env src/main.ts",
+    "start": "tsx src/main.ts",
     "typecheck": "tsc",
     "test": "tsx --test tests/*.test.ts",
     "check:layers": "tsx scripts/check-layers.ts"
