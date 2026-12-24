@@ -44,12 +44,12 @@ test("Renew everything I can", async () => {
 
 test("Renew everything with fees owed renews nothing", async () => {
   const { text } = await ask("Renew everything I can.", "demo-sam");
-  assert.match(text, /Not renewed: Salt and Sparrows\. You owe \$3\.50/);
+  assert.match(text, /Not renewed: Salt and Sparrows\. You owe \$4\.40/);
   assert.equal(library.listLoans("m2")[0]!.renewalCount, 0);
 });
 
 test("the other two questions", async () => {
   assert.match((await ask("Which books do I have out?", "demo-robin")).text, /You have 4 books out/);
-  assert.match((await ask("Do I owe any late fees?", "demo-sam")).text, /You owe \$3\.50/);
+  assert.match((await ask("Do I owe any late fees?", "demo-sam")).text, /You owe \$4\.40/);
   assert.match((await ask("Do I owe any late fees?", "demo-robin")).text, /don't owe anything/);
 });

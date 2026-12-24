@@ -37,8 +37,8 @@ test("listLoans returns only the member's loans, soonest first", () => {
 test("getFees: nothing owed, then recorded plus accruing", () => {
   assert.equal(getFees(library(), "m1").totalCents, 0);
   const fees = getFees(library(), "m2");
-  assert.equal(fees.totalCents, 350);
-  assert.deepEqual(fees.items.map((i) => i.cents), [200, 150]);
+  assert.equal(fees.totalCents, 440);
+  assert.deepEqual(fees.items.map((i) => i.cents), [200, 240]);
 });
 
 test("renewing on the due date extends from it and is saved", () => {

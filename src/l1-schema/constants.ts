@@ -1,5 +1,5 @@
 // L1: lending policy as plain values, the slowest-changing facts in the app.
-export const LATE_FEE_CENTS_PER_DAY = 25;
+export const LATE_FEE_CENTS_PER_DAY = 40;
 export const LATE_FEE_CAP_CENTS = 1000;
 export const LOAN_PERIOD_DAYS = 14;
 export const MAX_RENEWALS = 2;

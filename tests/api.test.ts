@@ -21,7 +21,7 @@ test("lists loans and fees for the caller", async () => {
   const { loans } = (await (await request("/api/loans")).json()) as { loans: unknown[] };
   assert.equal(loans.length, 4);
   const fees = (await (await request("/api/fees", {}, "demo-sam")).json()) as { totalCents: number };
-  assert.equal(fees.totalCents, 350);
+  assert.equal(fees.totalCents, 440);
 });
 
 test("a refused renewal is a 200 with the reason", async () => {
